@@ -1,0 +1,480 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IKS | Student Showcase 2026</title>
+
+    <!-- Bootstrap 5.3.7 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            color: #e8ecff;
+            font-family: Georgia, "Times New Roman", serif;
+            background:
+                linear-gradient(rgba(5, 10, 29, 0.58),
+                                rgba(5, 10, 29, 0.86)),
+                url("bg.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        /* Navigation bar */
+        .navbar {
+            background: rgba(7, 13, 35, 0.92);
+            border-bottom: 1px solid rgba(190, 203, 255, 0.22);
+            backdrop-filter: blur(14px);
+        }
+
+        .brand-mark {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 43px;
+            height: 43px;
+            border: 1px solid #b9caff;
+            border-radius: 12px;
+            color: #e8ecff;
+            font-family: Georgia, serif;
+            font-size: 15px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-decoration: none;
+            box-shadow: 0 0 18px rgba(174, 190, 232, 0.15);
+        }
+
+        .navbar-brand {
+            color: #f1f3ff !important;
+            font-size: 17px;
+            letter-spacing: 2px;
+        }
+
+        .nav-link {
+            color: #c5cde9 !important;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            letter-spacing: 1px;
+            margin-left: 12px;
+            transition: 0.25s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: white !important;
+        }
+
+        .nav-link:hover {
+            text-shadow: 0 0 12px #b9caff;
+        }
+
+        /* Main page layout */
+        .page-container {
+            width: min(1100px, 92%);
+            margin: auto;
+        }
+
+        .hero {
+            min-height: 480px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 90px 0 65px;
+        }
+
+        .eyebrow {
+            color: #b9caff;
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            max-width: 800px;
+            margin: 18px 0;
+            color: #f4f5ff;
+            font-size: clamp(42px, 7vw, 76px);
+            line-height: 1.05;
+            letter-spacing: -2px;
+        }
+
+        .hero h1 span {
+            color: #b9caff;
+            font-style: italic;
+        }
+
+        .hero-description {
+            max-width: 590px;
+            color: #c5cde5;
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .primary-link,
+        .secondary-link {
+            display: inline-block;
+            padding: 12px 19px;
+            border-radius: 7px;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-decoration: none;
+            transition: 0.25s;
+        }
+
+        .primary-link {
+            color: #101a3b;
+            background: #c4d0f4;
+            border: 1px solid #c4d0f4;
+        }
+
+        .primary-link:hover {
+            color: #101a3b;
+            background: #e0e6ff;
+            transform: translateY(-2px);
+        }
+
+        .secondary-link {
+            color: #e3e9ff;
+            border: 1px solid rgba(190, 203, 255, 0.55);
+            background: rgba(15, 25, 59, 0.45);
+        }
+
+        .secondary-link:hover {
+            color: white;
+            background: rgba(174, 190, 232, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .section-label {
+            margin-bottom: 12px;
+            color: #b9caff;
+            font-family: Arial, sans-serif;
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .section-heading {
+            margin-bottom: 25px;
+            color: #f0f2ff;
+            font-size: clamp(27px, 4vw, 38px);
+        }
+
+        /* Project navigation cards */
+        .work-card {
+            height: 100%;
+            padding: 25px;
+            border: 1px solid rgba(190, 203, 255, 0.23);
+            border-radius: 15px;
+            background: rgba(10, 18, 48, 0.78);
+            backdrop-filter: blur(12px);
+            transition: 0.3s;
+        }
+
+        .work-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(198, 211, 255, 0.7);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .work-number {
+            color: #9eafd9;
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        .work-icon {
+            margin: 20px 0 13px;
+            color: #c4d0f4;
+            font-size: 27px;
+        }
+
+        .work-card h3 {
+            color: #f0f2ff;
+            font-size: 21px;
+        }
+
+        .work-card p {
+            min-height: 48px;
+            color: #b8c2e1;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .work-card a {
+            color: #d5ddff;
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-decoration: none;
+        }
+
+        .work-card a:hover {
+            color: white;
+        }
+
+        .footer {
+            margin-top: 75px;
+            padding: 25px 10px;
+            color: #aebbdc;
+            border-top: 1px solid rgba(190, 203, 255, 0.2);
+            font-family: Arial, sans-serif;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                background-attachment: scroll;
+            }
+
+            .hero {
+                min-height: 420px;
+                padding-top: 75px;
+            }
+
+            .nav-link {
+                margin-left: 0;
+                padding: 10px 0;
+            }
+
+            .work-card p {
+                min-height: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Main navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+
+            <a class="navbar-brand d-flex align-items-center gap-2"
+               href="index.html">
+                <span class="brand-mark">IKS</span>
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#mainNavigation"
+                    aria-controls="mainNavigation"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNavigation">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">HOME</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="perfume.html">SÉRAVI</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="roster.html">ROSTER</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="club.html">CLUB</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="creator.html">MEET THE OWNER</a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <main class="page-container">
+
+        <!-- Homepage introduction -->
+        <section class="hero">
+
+            <p class="eyebrow">ICT 10 • QUARTER 2 • 2026</p>
+
+            <h1>Collection's of my<br><span>creation and result.</span></h1>
+
+            <p class="hero-description">
+                Welcome to my IKS! This website brings together
+                the assessments I created during the second quarter
+                of ICT, along with a little introduction to owner behind it.
+
+            <div class="hero-buttons">
+
+                <a href="#my-work" class="primary-link">
+                    EXPLORE MY UNIQUENESS <i class="bi bi-arrow-down-right"></i>
+                </a>
+
+                <a href="creator.html" class="secondary-link">
+                    MEET THE OWNER
+                </a>
+
+            </div>
+        </section>
+
+
+        <!-- Links to the other project pages -->
+        <section id="my-work" class="mb-5">
+
+            <p class="section-label">THE COLLECTION</p>
+
+            <h2 class="section-heading">Explore Below</h2>
+
+            <div class="row g-3">
+
+                <!-- SÉRAVI -->
+                <div class="col-md-4">
+                    <article class="work-card">
+
+                        <div class="work-number">01 / SKILLS TEST</div>
+
+                        <div class="work-icon">
+                            <i class="bi bi-moon-stars"></i>
+                        </div>
+
+                        <h3>SÉRAVI</h3>
+
+                        <p>
+                            A perfume information finder featuring a collection
+                            of fragrances and their details.
+                        </p>
+
+                        <a href="perfume.html">
+                            VIEW PROJECT <i class="bi bi-arrow-up-right"></i>
+                        </a>
+
+                    </article>
+                </div>
+
+
+                <!-- ROSTER -->
+                <div class="col-md-4">
+                    <article class="work-card">
+
+                        <div class="work-number">02 / DRILL 2</div>
+
+                        <div class="work-icon">
+                            <i class="bi bi-people"></i>
+                        </div>
+
+                        <h3>Roster</h3>
+
+                        <p>
+                            A school club roster that organizes members
+                            according to their grade levels.
+                        </p>
+
+                        <a href="roster.html">
+                            VIEW PROJECT <i class="bi bi-arrow-up-right"></i>
+                        </a>
+
+                    </article>
+                </div>
+
+
+                <!-- CLUB -->
+                <div class="col-md-4">
+                    <article class="work-card">
+
+                        <div class="work-number">03 / SEATWORK 1</div>
+
+                        <div class="work-icon">
+                            <i class="bi bi-people-fill"></i>
+                        </div>
+
+                        <h3>Club</h3>
+
+                        <p>
+                            Volleyball Club project and its interactive
+                            features.
+                        </p>
+
+                        <a href="club.html">
+                            VIEW PROJECT <i class="bi bi-arrow-up-right"></i>
+                        </a>
+
+                    </article>
+                </div>
+
+
+                <!-- MEET THE OWNER -->
+                <div class="col-md-4">
+                    <article class="work-card">
+
+                        <div class="work-number">04 / PERSONAL PAGE</div>
+
+                        <div class="work-icon">
+                            <i class="bi bi-person-lines-fill"></i>
+                        </div>
+
+                        <h3>Meet the Owner</h3>
+
+                        <p>
+                            A closer look at my interests, hobbies,
+                            goals, and the ideas that recreates me.
+                        </p>
+
+                        <a href="creator.html">
+                            MEET THE OWNER <i class="bi bi-arrow-up-right"></i>
+                        </a>
+
+                    </article>
+                </div>
+
+            </div>
+        </section>
+
+
+        <footer class="footer">
+            IKS 10R 2026 <span class="mx-2">|</span> ICT PROJECT
+        </footer>
+
+    </main>
+
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidate Verification System</title>
+
+    <!-- PyScript setup -->
+    <link rel="stylesheet"
+          href="https://pyscript.net/releases/2024.11.1/core.css">
+    <script type="module"
+            src="https://pyscript.net/releases/2024.11.1/core.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 35px 18px;
+            font-family: Arial, sans-serif;
+            color: #183153;
+            background-image: linear-gradient(
+                rgba(250, 241, 250, 0),
+                rgba(86, 90, 95, 0.75)
+            ), url("bg.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            background: linear-gradient(135deg, #163057, #256ed3);
+            padding: 30px 20px;
+            border-radius: 16px;
+            margin-bottom: 22px;
+            box-shadow: 0 8px 22px #12366b25;
+        }
+
+        .volleyball {
+            font-size: 38px;
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 30px;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            color: #dceaff;
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-bottom: 0;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid #d9e6fb;
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 18px #234e8710;
+        }
+
+        h2 {
+            color: #12366b;
+            font-size: 20px;
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            font-size: 13px;
+            margin: 14px 0 7px;
+        }
+
+        input {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #c9d9f2;
+            border-radius: 8px;
+            background: #f5f8ff;
+            color: #183153;
+            font-size: 14px;
+        }
+
+        input:focus {
+            outline: 2px solid #93b9ff;
+            border-color: #2563eb;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 18px;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            background: #2563eb;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #174fc5;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 18px;
+            background: #edf4ff;
+            border: 1px solid #d5e4fb;
+            border-radius: 10px;
+            line-height: 1.9;
+            overflow-wrap: anywhere;
+            text-align: center;
+        }
+
+        .result-title {
+            font-weight: bold;
+            color: #12366b;
+            margin-bottom: 8px;
+        }
+
+        #message {
+            font-size: 14px;
+            color: #23446f;
+        }
+
+        .footer {
+            text-align: center;
+            color: #f9fafb;
+            font-size: 15px;
+            padding: 10px;
+        }
+
+        @media (max-width: 520px) {
+            h1 {
+                font-size: 24px;
+            }
+
+            .panel {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+
+        <!-- Website heading -->
+        <header class="header">
+            <div class="volleyball">🏐</div>
+            <h1>VOLLEYBALL CLUB CHECKER</h1>
+            <p class="subtitle">
+                FRIENDSHIP BEGINS WHILE TEAMWORK WINS
+            </p>
+        </header>
+
+        <!-- Candidate verification form -->
+        <section class="panel">
+            <h2>☄️ Verify Member</h2>
+
+            <label for="last-name">Last Name</label>
+            <input
+                id="first-name"
+                type="text"
+                placeholder="Enter first name"
+            >
+
+            <label for="first-name">First Name</label>
+            <input
+                id="last-name"
+                type="text"
+                placeholder="Enter last name"
+            >
+
+            <!-- Runs the Python function -->
+            <button type="button" py-click="verify_candidate">
+                Verify Candidate
+            </button>
+
+            <!-- Verification result appears here -->
+            <div class="result" aria-live="polite">
+                <div class="result-title">VERIFICATION RESULT</div>
+                <div id="message">
+                    Type your first and last name to check your membership -
+                </div>
+            </div>
+        </section>
+
+        <!-- Website footer -->
+        <p class="footer">
+            VB CLUB | PLAY AS ONE 💙
+        </p>
+
+    </main>
+
+    <!-- Separate Python file -->
+    <script type="py" src="./club.py"></script>
+</body>
+</html>

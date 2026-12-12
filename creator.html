@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meet the Creator | IKS</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            color: #e8ecff;
+            font-family: Georgia, "Times New Roman", serif;
+            background:
+                linear-gradient(rgba(5, 10, 29, 0.65),
+                                rgba(5, 10, 29, 0.90)),
+                url("bg.jpg");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .navbar {
+            background: rgba(7, 13, 35, 0.92);
+            border-bottom: 1px solid rgba(190, 203, 255, 0.22);
+        }
+
+        .navbar-brand {
+            color: #f1f3ff !important;
+            font-size: 17px;
+            letter-spacing: 2px;
+        }
+
+        .brand-mark {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 43px;
+            height: 43px;
+            border: 1px solid #b9caff;
+            border-radius: 12px;
+            color: #e8ecff;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .nav-link {
+            color: #c5cde9 !important;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            letter-spacing: 1px;
+            margin-left: 12px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: white !important;
+        }
+
+        .page-container {
+            width: min(1000px, 92%);
+            margin: auto;
+        }
+
+        .hero {
+            padding: 90px 0 45px;
+            text-align: center;
+        }
+
+        .eyebrow {
+            color: #b9caff;
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+            letter-spacing: 4px;
+        }
+
+        h1 {
+            margin: 20px 0;
+            color: #f4f5ff;
+            font-size: clamp(42px, 7vw, 70px);
+        }
+
+        h1 span {
+            color: #b9caff;
+            font-style: italic;
+        }
+
+        .intro {
+            max-width: 650px;
+            margin: auto;
+            color: #c5cde5;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .profile-card {
+            margin: 30px auto;
+            padding: 35px;
+            border: 1px solid rgba(190, 203, 255, 0.28);
+            border-radius: 17px;
+            background: rgba(10, 18, 48, 0.86);
+            backdrop-filter: blur(13px);
+        }
+
+        .profile-icon {
+            width: 125px;
+            height: 125px;
+            margin: 0 auto 22px;
+            border: 2px solid #b9caff;
+            border-radius: 50%;
+            overflow: hidden;
+            background: rgba(25, 39, 78, 0.8);
+            box-shadow: 0 0 20px rgba(185, 202, 255, 0.25);
+        }
+
+        .profile-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        .profile-card h2 {
+            color: #f0f2ff;
+            font-size: 30px;
+            text-align: center;
+        }
+
+        .profile-subtitle {
+            color: #b9caff;
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+
+        .section-label {
+            margin-bottom: 12px;
+            color: #b9caff;
+            font-family: Arial, sans-serif;
+            font-size: 10px;
+            letter-spacing: 3px;
+        }
+
+        .section-heading {
+            margin-bottom: 18px;
+            color: #f0f2ff;
+            font-size: 27px;
+        }
+
+        .description {
+            color: #c5cde5;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .info-card {
+            height: 100%;
+            padding: 23px;
+            border: 1px solid rgba(190, 203, 255, 0.23);
+            border-radius: 13px;
+            background: rgba(15, 25, 59, 0.72);
+        }
+
+        .info-card i {
+            color: #c4d0f4;
+            font-size: 25px;
+        }
+
+        .info-card h3 {
+            margin-top: 15px;
+            color: #f0f2ff;
+            font-size: 19px;
+        }
+
+        .info-card p {
+            margin-bottom: 0;
+            color: #b8c2e1;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .quote {
+            margin: 35px 0;
+            padding: 30px;
+            color: #dce4ff;
+            border-left: 3px solid #b9caff;
+            background: rgba(10, 18, 48, 0.8);
+            font-size: 21px;
+            font-style: italic;
+            text-align: center;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 20px;
+            color: #101a3b;
+            background: #c4d0f4;
+            border-radius: 7px;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: #101a3b;
+            background: #e0e6ff;
+        }
+
+        .footer {
+            margin-top: 65px;
+            padding: 25px 10px;
+            color: #aebbdc;
+            border-top: 1px solid rgba(190, 203, 255, 0.2);
+            font-family: Arial, sans-serif;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                background-attachment: scroll;
+            }
+
+            .profile-card {
+                padding: 25px;
+            }
+
+            .nav-link {
+                margin-left: 0;
+                padding: 10px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2"
+               href="index.html">
+                <span class="brand-mark">IKS</span>
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#mainNavigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNavigation">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">HOME</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="perfume.html">SÉRAVI</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="club.html">CLUB MEMBERS</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="creator.html">
+                            MEET THE CREATOR
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="page-container">
+
+        <!-- Introduction -->
+        <section class="hero">
+            <p class="eyebrow">BEHIND THE PROJECT</p>
+
+            <h1>Meet the <span>Creator.</span></h1>
+
+            <p class="intro">
+                Every project has a owner behind it. 
+            </p>
+        </section>
+
+        <!-- Creator Profile -->
+        <section class="profile-card">
+
+            <div class="profile-icon">
+                <img src="pfp.jpg" alt="Ishmeen's Profile Picture">
+            </div>
+
+            <h2>Ishmeen K. Sekhon</h2>
+
+            <p class="profile-subtitle">
+                GRADE 10 • Ruby
+            </p>
+
+            <hr style="border-color: rgba(190,203,255,0.25); margin: 28px 0;">
+
+            <p class="section-label">A LITTLE MYSTERY. A LOT OF PERSONALITY.</p>
+
+            <p class="description">
+                I'm Ishmeen K. Sekhon, a Grade 10 student. This page includes a
+                little introduction regarding my interests, hobbies, goals, and
+                some things that build myself.
+
+        </section>
+
+        <!-- More About the Creator -->
+        <section class="mb-5">
+
+            <p class="section-label">MORE ABOUT THE CREATOR</p>
+            <h2 class="section-heading">A little about me</h2>
+
+            <div class="row g-3">
+
+                <!-- Interests -->
+                <div class="col-md-6">
+                    <div class="info-card">
+                        <i class="bi bi-heart"></i>
+                        <h3>Interests</h3>
+                        <p>
+                            Volleyball, watching Pakistani serials, and
+                            spending time with my loved ones.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Hobbies -->
+                <div class="col-md-6">
+                    <div class="info-card">
+                        <i class="bi bi-stars"></i>
+                        <h3>Hobbies</h3>
+                        <p>
+                            Travelling, dancing, listening to music, and
+                            learning math.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Future Goals -->
+                <div class="col-md-6">
+                    <div class="info-card">
+                        <i class="bi bi-globe-asia-australia"></i>
+                        <h3>Future Goals</h3>
+                        <p>
+                            My goal is to go to New Zealand to study nursing
+                            and continue building my perfume collection there.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Fun Facts -->
+                <div class="col-md-6">
+                    <div class="info-card">
+                        <i class="bi bi-person-heart"></i>
+                        <h3>Fun Facts</h3>
+                        <p>
+                            I'm sporty and romantic. Looks strong on the outside,
+                            but sensitive on the inside.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Favorite Quote -->
+        <section>
+            <p class="section-label">A FINAL NOTE</p>
+
+            <div class="quote">
+                𝘐 𝘸𝘳𝘪𝘵𝘦 𝘮𝘺 𝘰𝘸𝘯 𝘲𝘪𝘴𝘮𝘢𝘵.. 🐾
+            </div>
+
+            <div class="text-center">
+                <a href="index.html" class="back-link">
+                    <i class="bi bi-arrow-left"></i> BACK TO HOMEPAGE
+                </a>
+            </div>
+        </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
